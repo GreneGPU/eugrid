@@ -14,6 +14,7 @@ from .http import Upstream
 from .models import DATASETS
 
 MAX_SPAN = timedelta(days=366)
+LIVE = timedelta(days=2)  # some countries publish more than a day late
 Kind = Literal["generation", "production", "consumption", "transmission"]
 
 
@@ -124,14 +125,14 @@ async def coverage(x_entsoe_token: Annotated[str | None, Header(alias="X-ENTSOE-
 
 @app.get("/v1/demand", tags=["data"])
 async def demand(request: Request, c: Params):
-    """Electricity demand in MW. Default: the last 24 hours."""
-    return await answer(request, "demand", c)
+    """Electricity demand in MW. Default: the last 48 hours."""
+    return await answer(request, "demand", c, back=LIVE)
 
 
 @app.get("/v1/generation", tags=["data"])
 async def generation(request: Request, c: Params):
     """Generation by type in MW. `direction` is `consumption` for pumping and charging."""
-    return await answer(request, "generation", c)
+    return await answer(request, "generation", c, back=LIVE)
 
 
 @app.get("/v1/capacity", tags=["data"])
@@ -149,7 +150,7 @@ async def prices(request: Request, c: Params):
 @app.get("/v1/flows", tags=["data"])
 async def flows(request: Request, c: Params):
     """Physical flows in MW. Positive means power went `from` -> `to`."""
-    return await answer(request, "flows", c)
+    return await answer(request, "flows", c, back=LIVE)
 
 
 @app.get("/v1/reservoirs", tags=["data"])

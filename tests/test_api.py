@@ -60,7 +60,7 @@ def test_area_tables_are_consistent():
 
 
 def test_token_unlocks_other_countries_and_never_leaks(api):
-    r = get(api, "demand", area="FR", **DAY)
+    r = get(api, "demand", area="MT", **DAY)
     assert r.status_code == 404 and "token" in r.json()["error"]["message"]
     r = get(api, "demand", token="good", area="fr", **DAY)
     assert r.json()["data"] == [{"start": "2026-01-01T00:00:00Z", "end": "2026-01-01T01:00:00Z",
@@ -79,7 +79,7 @@ def test_falls_back_when_entsoe_is_down(api):
     body = get(api, "demand", token="down", area="DK", **DAY).json()
     assert body["meta"]["source"]["id"] == "energinet"
     assert body["data"][0]["value"] == 2000.0
-    assert body["meta"]["warnings"][0].startswith("Fell back")
+    assert body["meta"]["warnings"][0].startswith("Another source failed")
 
 
 def test_danish_flows_and_generation(api):

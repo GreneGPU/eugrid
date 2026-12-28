@@ -1,4 +1,4 @@
-"""Picks a source for each request and falls back to the next one if it fails."""
+"""Picks a source for each request; tries the next one if it fails or has no data."""
 
 import os
 from datetime import UTC, datetime
@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 from . import areas
 from .errors import BadRequest, NoSource, UpstreamError
 from .models import DATASETS, iso
-from .sources import energinet, entsoe, nordpool, nve
+from .sources import elexon, energinet, energycharts, entsoe, nordpool, nve
 
 # Order of preference. ENTSO-E goes first because its definitions match across countries.
-SOURCES = {m.INFO.id: m for m in (entsoe, energinet, nve, nordpool)}
+SOURCES = {m.INFO.id: m for m in (entsoe, energinet, nve, nordpool, elexon, energycharts)}
 NEEDS_TOKEN = {"entsoe"}
 
 
@@ -35,20 +35,25 @@ async def query(http, dataset, area_text, start, end, *, source=None, token=None
         raise NoSource(
             f"{dataset} for {area.code} needs an ENTSO-E token. Set ENTSOE_TOKEN on the server "
             "or send an X-ENTSOE-Token header. The token is free: see the README.")
-    failures = []
+    failures, answers = [], []
     for mod in mods:
         try:
             result = await mod.fetch(http, dataset, area, start, end, token=token, kinds=kinds)
-            break
         except UpstreamError as e:
             failures.append(e)
-    else:
+            continue
+        answers.append((mod, result))
+        if result.rows:
+            break
+    if not answers:
         raise failures[0]
+    # The last answer has rows, or else none do and the preferred source speaks for all.
+    mod, result = answers[-1] if answers[-1][1].rows else answers[0]
     rows = result.rows
     if dataset == "outages" and kinds:
         rows = [r for r in rows if r["kind"] in kinds]
     info = mod.INFO
-    warnings = [f"Fell back to {info.name}: {e}" for e in failures] + result.warnings
+    warnings = [f"Another source failed: {e}" for e in failures] + result.warnings
     if not rows:
         warnings.append("The source has no data for this area and period.")
     note = areas.COUNTRIES[area.code].note if area.is_country else ""
@@ -61,6 +66,7 @@ async def query(http, dataset, area_text, start, end, *, source=None, token=None
             "retrieved_at": iso(datetime.now(UTC)),
             "source": {"id": info.id, "name": info.name, "url": info.url,
                        "attribution": info.attribution, "terms": info.terms},
+            "licence": result.licence,
             "warnings": warnings,
         },
         "data": rows,

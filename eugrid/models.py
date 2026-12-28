@@ -33,6 +33,7 @@ class SourceInfo:
 class Result:
     rows: list[dict]
     warnings: list[str] = field(default_factory=list)
+    licence: str | None = None  # as stated by the source for this very answer
 
 
 def iso(dt: datetime) -> str:

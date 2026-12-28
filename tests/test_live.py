@@ -19,7 +19,7 @@ def api():
 
 @pytest.mark.parametrize("path", [
     "demand?area=DK", "generation?area=DK1", "prices?area=DK2", "flows?area=DK1",
-    "reservoirs?area=NO", "reservoirs?area=NO2", "outages?area=NO", "outages?area=BE"])
+    "demand?area=FR", "reservoirs?area=NO", "reservoirs?area=NO2", "outages?area=NO", "outages?area=BE"])
 def test_open_sources(api, path):
     r = api.get("/v1/" + path)
     assert r.status_code == 200, r.text
