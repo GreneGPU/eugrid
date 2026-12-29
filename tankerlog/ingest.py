@@ -77,18 +77,23 @@ def parse(lines):
     return {m: ships[m] for m in tankers}, [r for r in rows if r[0] in tankers]
 
 
-def ingest(path, day: date):
-    """Download one day and add it to the store. Days already stored are skipped."""
-    db = store.connect(path)
-    if db.execute("SELECT 1 FROM days WHERE day = ?", (str(day),)).fetchone():
-        return
+def download(day: date):
+    """Fetch and read one day. Raises httpx.HTTPStatusError when it is not published."""
     with tempfile.TemporaryFile() as file:
         with httpx.stream("GET", URL.format(day=day), timeout=120) as response:
             response.raise_for_status()
             for chunk in response.iter_bytes(1 << 20):
                 file.write(chunk)
         with zipfile.ZipFile(file) as archive, archive.open(archive.namelist()[0]) as raw:
-            ships, rows = parse(io.TextIOWrapper(raw, "utf-8", errors="replace"))
+            return parse(io.TextIOWrapper(raw, "utf-8", errors="replace"))
+
+
+def ingest(path, day: date):
+    """Download one day and add it to a store. Days already stored are skipped."""
+    db = store.connect(path)
+    if db.execute("SELECT 1 FROM days WHERE day = ?", (str(day),)).fetchone():
+        return
+    ships, rows = download(day)
     with db:
         db.executemany("INSERT OR IGNORE INTO positions VALUES (?,?,?,?,?,?,?,?,?)", rows)
         db.executemany(

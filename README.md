@@ -99,8 +99,9 @@ set `source` when you need a consistent series.
 
 ## Tanker log
 
-[`tankerlog/`](tankerlog/README.md) is a separate tool in this repository: it logs tankers at Danish oil
-terminals and finds them in satellite photos.
+[`tankerlog/`](tankerlog/README.md) is a separate tool in this repository: it logs tankers at oil
+terminals in Denmark, Sweden, Germany and Finland, updates itself daily, and exports CSV by country
+or terminal.
 
 ## Develop
 

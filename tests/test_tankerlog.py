@@ -1,7 +1,6 @@
 import pytest
 
-from tankerlog import ingest, store, visits
-from tankerlog.__main__ import table
+from tankerlog import ingest, store, update, visits
 
 HOUR = 3600
 KALUNDBORG = (55.667, 11.094)
@@ -95,7 +94,7 @@ def test_imo_checksum(text, ok):
     assert (ingest.valid_imo(text) is not None) == ok
 
 
-def test_returning_ship_is_recognised_by_imo_after_changing_flag():
+def test_returning_ship_is_recognised_by_imo_after_changing_flag(tmp_path):
     db = store.connect(":memory:")
     for mmsi, start in ((1, 0), (2, 100)):
         db.execute(
@@ -107,7 +106,8 @@ def test_returning_ship_is_recognised_by_imo_after_changing_flag():
                 (mmsi, p["ts"], p["lat"], p["lon"], p["sog"], p["status"], p["draught"],
                  p["destination"]),
             )  # fmt: skip
-    assert [r["earlier_visits"] for r in table(visits.visit_log(db))] == [0, 1]
+    rows = update.write(tmp_path, list(update.clean(visits.visit_log(db))))["all.csv"]
+    assert [r["earlier_visits"] for r in rows] == ["0", "1"]
 
 
 def test_measure_and_rank():

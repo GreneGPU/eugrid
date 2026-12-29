@@ -1,39 +1,13 @@
-"""Command line: python -m tankerlog ingest|visits|photos ..."""
+"""Log tankers at oil terminals, and find them in satellite photos."""
 
 import argparse
 import csv
 import sys
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
+from pathlib import Path
 
-from . import ingest, store, visits
-
-COLUMNS = [
-    "terminal", "imo", "name", "mmsi", "length", "width", "arrival", "departure",
-    "came_from", "came_from_kind", "went_to", "went_to_kind", "reported_destination",
-    "draught_arrival", "draught_departure", "cargo_guess", "earlier_visits",
-]  # fmt: skip
-
-
-def iso(ts):
-    return datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%dT%H:%MZ")
-
-
-def table(log):
-    """Rows for people: readable times, blank where the visit runs past the data."""
-    seen = {}
-    for v in log:
-        ship = v["imo"] or f"mmsi {v['mmsi']}"
-        yield {
-            **{c: v.get(c) for c in COLUMNS},
-            "arrival": iso(v["arrival"]) if v["arrival_seen"] else None,
-            "departure": iso(v["departure"]) if v["departure_seen"] else None,
-            "went_to": v["went_to"] if v["departure_seen"] else None,
-            "went_to_kind": v["went_to_kind"] if v["departure_seen"] else "still_there",
-            "came_from": v["came_from"] if v["arrival_seen"] else None,
-            "came_from_kind": v["came_from_kind"] if v["arrival_seen"] else "already_there",
-            "earlier_visits": seen.get(ship, 0),
-        }
-        seen[ship] = seen.get(ship, 0) + 1
+from . import ingest, store, update, visits
+from .update import iso, slug
 
 
 def main():
@@ -43,7 +17,14 @@ def main():
     get = commands.add_parser("ingest", help="download days of Danish ship history")
     get.add_argument("start", type=date.fromisoformat)
     get.add_argument("end", type=date.fromisoformat, help="inclusive")
-    commands.add_parser("visits", help="print the terminal visit log as CSV")
+    keep = commands.add_parser("update", help="bring a folder with the log up to date")
+    keep.add_argument("folder")
+    keep.add_argument("--days", type=int, default=update.KEEP_DAYS, help="how far back to look")
+    keep.add_argument("--workers", type=int, default=2, help="days read at the same time")
+    export = commands.add_parser("export", help="print visits for a group as CSV")
+    export.add_argument("folder")
+    export.add_argument("group", nargs="*", help="countries or terminals, e.g. Denmark Rostock")
+    commands.add_parser("visits", help="print the visits in --db as CSV")
     look = commands.add_parser("photos", help="find stored tankers in a month of satellite photos")
     look.add_argument("tile", help="for example 32UPG for Kalundborg")
     look.add_argument("month", help="for example 2026-12")
@@ -60,13 +41,31 @@ def main():
             ingest.ingest(args.db, day)
         return
 
-    db = store.connect(args.db)
-    out = csv.writer(sys.stdout)
-    if args.command == "visits":
-        out.writerow(COLUMNS)
-        out.writerows(row.values() for row in table(visits.visit_log(db)))
+    if args.command == "update":
+        update.update(args.folder, max_days=args.days, workers=args.workers)
         return
 
+    if args.command in ("export", "visits"):
+        table = csv.DictWriter(sys.stdout, update.COLUMNS, lineterminator="\n")
+        if args.command == "visits":
+            rows = update.clean(visits.visit_log(store.connect(args.db)))
+        else:
+            rows = update.read(Path(args.folder, "all.csv"))
+            known = {slug(r[k]) for r in rows for k in ("country", "terminal")}
+            wanted = {slug(g) for g in args.group}
+            if missing := wanted - known:
+                sys.exit(
+                    f"No visits for: {', '.join(sorted(missing))}. Try: {', '.join(sorted(known))}"
+                )
+            rows = [
+                r for r in rows if not wanted or wanted & {slug(r["country"]), slug(r["terminal"])}
+            ]
+        table.writeheader()
+        table.writerows(rows)
+        return
+
+    db = store.connect(args.db)
+    out = csv.writer(sys.stdout)
     from . import photos
 
     if args.command == "photos":

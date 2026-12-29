@@ -1,0 +1,50 @@
+name: tanker log
+# Updates the tanker log every day and keeps it on the branch `tanker-data`.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/tankers.yml"]
+permissions:
+  contents: write
+concurrency: tanker-log
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - name: Fetch the log so far
+        run: |
+          mkdir data
+          if git ls-remote --exit-code origin tanker-data; then
+            git fetch --depth 1 origin tanker-data
+            git --work-tree=data checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+      - name: Try the update on a few days
+        if: github.event_name == 'pull_request'
+        run: |
+          tankerlog update data --days 5
+          tankerlog export data Denmark | head -n 3
+      - name: Update
+        if: github.event_name != 'pull_request'
+        run: tankerlog update data
+      - name: Save
+        # Also saves what was fetched when the update reports that a source has gone quiet.
+        # The branch holds a single commit, so old positions do not pile up in the history.
+        if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+        working-directory: data
+        run: |
+          test -s all.csv
+          git init -q -b tanker-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Tanker log up to $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tanker-data

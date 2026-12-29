@@ -3,16 +3,40 @@
 Boxes are (south, north, west, east), drawn around the quays where tankers moor. The Danish list
 follows the ports with most liquid bulk in the state's port atlas (2018-2022 averages):
 https://www.trm.dk/media/m1fmf1gi/havneatlas.pdf
+
+Swedish and German boxes follow where tankers moored in the Danish data in December 2026. Those
+ports are at the edge of the Danish receivers, so a ship can go unheard there for hours. Ports on
+the Elbe are left out, because ships there are mostly heard on one side of the visit only.
 """
 
 TERMINALS = {
-    "Kalundborg": (55.655, 55.682, 11.075, 11.110),
-    "Fredericia": (55.545, 55.572, 9.715, 9.780),
-    "Stigsnæs": (55.190, 55.220, 11.230, 11.290),
-    "Copenhagen (Prøvestenen)": (55.668, 55.692, 12.620, 12.650),
-    "Aabenraa and Ensted": (55.010, 55.050, 9.410, 9.450),
-    "Aarhus": (56.138, 56.162, 10.205, 10.250),
-    "Aalborg": (57.035, 57.075, 9.920, 10.060),
+    "Kalundborg": ("Denmark", (55.655, 55.682, 11.075, 11.110)),
+    "Fredericia": ("Denmark", (55.545, 55.572, 9.715, 9.780)),
+    "Stigsnæs": ("Denmark", (55.190, 55.220, 11.230, 11.290)),
+    "Copenhagen (Prøvestenen)": ("Denmark", (55.668, 55.692, 12.620, 12.650)),
+    "Aabenraa and Ensted": ("Denmark", (55.010, 55.050, 9.410, 9.450)),
+    "Aarhus": ("Denmark", (56.138, 56.162, 10.205, 10.250)),
+    "Aalborg": ("Denmark", (57.035, 57.075, 9.920, 10.060)),
+    "Gothenburg": ("Sweden", (57.678, 57.698, 11.775, 11.915)),
+    "Brofjorden (Lysekil)": ("Sweden", (58.335, 58.365, 11.380, 11.450)),
+    "Stenungsund": ("Sweden", (58.070, 58.100, 11.790, 11.830)),
+    "Halmstad": ("Sweden", (56.645, 56.665, 12.840, 12.870)),
+    "Helsingborg": ("Sweden", (56.000, 56.035, 12.680, 12.720)),
+    "Malmö": ("Sweden", (55.620, 55.642, 13.000, 13.030)),
+    "Karlshamn": ("Sweden", (56.150, 56.168, 14.805, 14.870)),
+    "Rostock": ("Germany", (54.135, 54.165, 12.090, 12.145)),
+    "Lübeck": ("Germany", (53.930, 53.960, 10.840, 10.880)),
+    "Kiel": ("Germany", (54.310, 54.345, 10.130, 10.175)),
+}
+
+# Names that Finnish port calls use for these terminals, where they differ from ours.
+DECLARED_AS = {
+    "Stigsnæs": ("Stigsnas", "Stigsnaes Inter Terminal", "Gulfhavn"),
+    "Copenhagen (Prøvestenen)": ("Kobenhavn",),
+    "Aabenraa and Ensted": ("Aabenraa", "Enstedvarket Havn"),
+    "Gothenburg": ("Goteborg",),
+    "Brofjorden (Lysekil)": ("Brofjorden", "Lysekil"),
+    "Lübeck": ("Lubeck", "Travemunde"),
 }
 
 # Approximate centres, used only to say which known place a stop was near.
@@ -52,3 +76,6 @@ PLACES = {
     "Gdansk": (54.38, 18.68),
 }
 NEAR_KM = 7
+QUAY_KM = (
+    2.5  # how close to a place's centre a ship must lie to count as in port without the status
+)

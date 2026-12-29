@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from math import cos, hypot, radians
 from statistics import median
 
-from .places import NEAR_KM, PLACES, TERMINALS
+from .places import NEAR_KM, PLACES, QUAY_KM, TERMINALS
 
 STILL = 0.5  # knots; below this a ship counts as stopped
 MIN_STOP = 3600  # seconds; shorter stops are ignored
@@ -33,7 +33,7 @@ class Stop:
 
 
 def terminal_at(lat, lon):
-    for name, (south, north, west, east) in TERMINALS.items():
+    for name, (_, (south, north, west, east)) in TERMINALS.items():
         if south <= lat <= north and west <= lon <= east:
             return name
     return None
@@ -53,6 +53,9 @@ def at_quay(fixes, lat, lon):
     status = Counter(f["status"] for f in fixes).most_common(1)[0][0]
     if status == "At anchor":
         return False
+    known = terminal_at(lat, lon) or min(km(lat, lon, *at) for at in PLACES.values()) < QUAY_KM
+    if status != "Moored" and not known:
+        return False  # a calm anchorage looks just as still as a quay
     drift = sorted(km(f["lat"], f["lon"], lat, lon) for f in fixes)
     return drift[len(drift) * 9 // 10] < SWING_KM
 
@@ -183,6 +186,7 @@ def visits(track, data_start, data_end):
             if stop.end <= p["ts"] <= stop.end + 6 * 3600 and p["destination"]
         ]  # fmt: skip
         found.append({
+            "country": TERMINALS[terminal][0],
             "terminal": terminal,
             "arrival": stop.start,
             "departure": stop.end,
@@ -216,7 +220,7 @@ def visit_log(db):
     facts = ship_facts(db)
     log = []
     near = " OR ".join("(lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?)" for _ in TERMINALS)
-    args = [edge for box in TERMINALS.values() for edge in box]
+    args = [edge for _, box in TERMINALS.values() for edge in box]
     ships = db.execute(
         f"SELECT DISTINCT mmsi FROM positions WHERE sog < {STILL} AND ({near})", args
     )
