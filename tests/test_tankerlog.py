@@ -69,6 +69,13 @@ def test_moving_between_quays_is_one_visit():
     assert (visit["arrival"], visit["departure"]) == (2 * HOUR, 9 * HOUR - 300)
 
 
+def test_quay_is_recognised_when_the_crew_forgets_the_status():
+    still = leg(0, 5, AARHUS, status="Under way using engine")
+    swinging = [{**p, "lat": p["lat"] + 0.002 * (i % 3)} for i, p in enumerate(still)]
+    assert visits.find_stops(still)[0].moored
+    assert not visits.find_stops(swinging)[0].moored
+
+
 def test_short_stops_and_ships_passing_are_ignored():
     assert log(voyage(2, 0) + leg(2, 0.5, KALUNDBORG) + voyage(2, 3)) == []
 

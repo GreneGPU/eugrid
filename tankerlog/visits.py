@@ -1,5 +1,6 @@
 """Turn thinned positions into stops, and stops at terminals into a visit log."""
 
+from collections import Counter
 from dataclasses import dataclass
 from math import cos, hypot, radians
 from statistics import median
@@ -10,6 +11,7 @@ STILL = 0.5  # knots; below this a ship counts as stopped
 MIN_STOP = 3600  # seconds; shorter stops are ignored
 SPLIT = 3 * 3600  # a gap or movement this long ends a stop
 SILENT = 3 * 24 * 3600  # longest silence bridged when a ship reappears at the same spot
+SWING_KM = 0.06  # a ship at anchor drifts around its anchor by more than this
 SAME_KM = 1.0  # a ship that has moved further than this is at a new stop
 LOST = 6 * 3600  # seconds without a signal before we say the ship left coverage
 DRAUGHT = 0.5  # metres; smaller changes are not read as loading or unloading
@@ -46,6 +48,15 @@ def place_name(stop):
     return f"Quay at {stop.lat:.2f}N {stop.lon:.2f}E"
 
 
+def at_quay(fixes, lat, lon):
+    """Crews often forget to change the status, so also look at how still the ship lay."""
+    status = Counter(f["status"] for f in fixes).most_common(1)[0][0]
+    if status == "At anchor":
+        return False
+    drift = sorted(km(f["lat"], f["lon"], lat, lon) for f in fixes)
+    return drift[len(drift) * 9 // 10] < SWING_KM
+
+
 def find_stops(track):
     """Group consecutive still fixes. `track` is one ship's positions in time order."""
     groups = []
@@ -68,14 +79,18 @@ def find_stops(track):
         fixes = [track[i] for i in group]
         if fixes[-1]["ts"] - fixes[0]["ts"] < MIN_STOP:
             continue
+        lat, lon = median(f["lat"] for f in fixes), median(f["lon"] for f in fixes)
         stops.append(
             Stop(
-                fixes[0]["ts"], fixes[-1]["ts"],
-                median(f["lat"] for f in fixes), median(f["lon"] for f in fixes),
-                group[0], group[-1],
-                sum(f["status"] == "Moored" for f in fixes) * 2 > len(fixes),
+                fixes[0]["ts"],
+                fixes[-1]["ts"],
+                lat,
+                lon,
+                group[0],
+                group[-1],
+                at_quay(fixes, lat, lon),
             )
-        )  # fmt: skip
+        )
     return stops
 
 
@@ -96,6 +111,8 @@ def merge_visits(stops):
 
 def region(lat, lon):
     """Rough name for the water where a ship was first or last heard."""
+    if lat < 54.5 and 8.2 <= lon <= 10.3:
+        return "Elbe or Kiel Canal"
     if lat > 57.75:
         return "Skagerrak"
     if lon < 8.2 or (lat > 57.0 and lon < 9.9):
