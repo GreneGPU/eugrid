@@ -99,11 +99,13 @@ set `source` when you need a consistent series.
 
 ## Tanker log
 
-[`jetlog/`](jetlog/README.md) is a separate tool too: it tests whether company jets give away mergers.
-
 [`tankerlog/`](tankerlog/README.md) is a separate tool in this repository: it logs tankers at oil
 terminals in Denmark, Sweden, Germany and Finland, updates itself daily, and exports CSV by country
 or terminal.
+
+## Company jets
+
+[`jetlog/`](jetlog/README.md) is a separate tool too: it tests whether company jets give away mergers.
 
 ## Develop
 
