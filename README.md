@@ -103,6 +103,10 @@ set `source` when you need a consistent series.
 terminals in Denmark, Sweden, Germany and Finland, updates itself daily, and exports CSV by country
 or terminal.
 
+## Company jets
+
+[`jetlog/`](jetlog/README.md) is a separate tool too: it tests whether company jets give away mergers.
+
 ## Develop
 
 ```

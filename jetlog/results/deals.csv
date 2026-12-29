@@ -1,0 +1,21 @@
+buyer,target,announced,city,days_flown_last_60,days_flown_before,testable,visits_last_60,visits_before,days_covered_before,expected_last_60,other_cities_last_60,other_cities_expected
+Chevron,Hess,2023-10-23,New York,52,118,True,4,10,165,3.64,64,56.4
+Walmart,Vizio,2024-02-20,Irvine,57,236,True,2,20,240,4.92,48,85.1
+Johnson & Johnson,Shockwave Medical,2024-04-05,Santa Clara,53,190,True,1,16,239,4.02,16,18.8
+IBM,HashiCorp,2024-04-24,San Francisco,0,93,False,,,,,,
+WM,Stericycle,2024-06-03,Chicago (Bannockburn),31,112,True,1,2,239,0.5,21,16.1
+ONEOK,EnLink,2024-08-28,Dallas,30,114,True,2,3,239,0.75,11,9.5
+Quikrete,Summit Materials,2024-11-25,Denver,43,116,True,1,0,240,0.0,23,25.5
+Gallagher,AssuredPartners,2024-12-09,Orlando (Lake Mary),8,0,False,,,,,,
+Stryker,Inari Medical,2025-01-06,Irvine,41,179,True,1,0,240,0.0,35,33.4
+Constellation Energy,Calpine,2025-01-10,Houston,40,129,True,5,2,240,0.49,17,11.3
+Dick's,Foot Locker,2025-05-15,New York,34,124,True,2,16,239,4.02,15,11.8
+Brown & Brown,Accession,2025-06-10,Boston,24,102,True,1,1,239,0.25,19,18.3
+Union Pacific,Norfolk Southern,2025-07-29,Atlanta,28,153,True,1,5,239,1.26,8,15.1
+Lowe's,Foundation Building Materials,2025-08-20,Santa Ana,35,133,True,1,3,239,0.75,14,16.1
+PNC,FirstBank,2025-09-08,Lakewood CO,44,183,True,2,4,239,1.0,23,22.8
+Fifth Third,Comerica,2025-10-06,Dallas,20,86,True,0,0,239,0.0,3,9.3
+Huntington,Cadence Bank,2025-10-27,Houston + Tupelo,0,0,False,,,,,,
+IBM,Confluent,2025-12-08,Mountain View,22,81,True,0,3,240,0.74,14,13.5
+NextEra,Dominion Energy,2026-05-18,Richmond,46,169,True,1,0,238,0.0,21,18.7
+Martin Marietta,Lhoist North America,2026-06-29,Fort Worth,34,73,True,3,4,238,0.96,22,8.4
