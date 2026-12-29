@@ -97,6 +97,12 @@ set `source` when you need a consistent series.
 - ENTSO-E gives reservoir energy only, so `capacity` and `fill_percent` are empty for it.
 - Data is fetched on request and cached in memory for minutes. Nothing is stored.
 
+## Tanker log
+
+[`tankerlog/`](tankerlog/README.md) is a separate tool in this repository: it logs tankers at oil
+terminals in Denmark, Sweden, Germany and Finland, updates itself daily, and exports CSV by country
+or terminal.
+
 ## Develop
 
 ```
