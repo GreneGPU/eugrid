@@ -1,0 +1,2 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Hanko,9170420,MERSEY,,,,2026-12-13T10:55Z,2026-12-13T14:47Z,"Kapellskar, Sweden",declared,"Paljassaare, Estonia",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

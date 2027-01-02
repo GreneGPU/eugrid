@@ -1,0 +1,7 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Kokkola,9407988,STEN BERGEN,,,,2026-12-04T06:15Z,2026-12-05T06:05Z,Skoldvik,declared,Skoldvik,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Kokkola,9734848,YARA NAUMA,,,,2026-12-05T13:36Z,2026-12-06T20:30Z,"Arzew, Algeria",declared,Nystad,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Kokkola,9020429,KEY WEST,236668000,,,2026-12-07T16:45Z,2026-12-08T18:00Z,"Grenaa, Denmark",declared,"Port Clarence, United Kingdom",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Kokkola,9322712,STEN NEPTUN,,,,2026-12-09T14:00Z,2026-12-10T22:50Z,Skoldvik,declared,Skoldvik,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Kokkola,9740770,CHEM COBALT,,,,2026-12-19T22:06Z,2026-12-20T20:30Z,"Freeport, United States of America",declared,Kokkola,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Kokkola,9817585,FORTE GALAXY,,,,2026-12-22T19:54Z,2026-12-23T16:30Z,Kotka,declared,Kokkola,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

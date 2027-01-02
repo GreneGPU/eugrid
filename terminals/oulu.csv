@@ -1,0 +1,10 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Oulu,9191656,EDITH ESSBERGER,246271000,,,2026-11-30T11:40Z,2026-12-02T03:10Z,Pori,declared,"Sandarne, Sweden",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9246152,XANTHIA,257970000,,,2026-12-08T14:50Z,2026-12-09T01:05Z,"Elnesvagen, Norway",declared,Forby,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9988970,TERN VIK,,,,2026-12-11T00:45Z,2026-12-11T19:15Z,"Goteborg, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9870666,NORMA,210048000,,,2026-12-17T09:40Z,2026-12-18T09:05Z,"Ronnskar, Sweden",declared,Skoldvik,declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9747986,TERN OCEAN,538009247,,,2026-12-17T15:45Z,2026-12-18T13:30Z,Skoldvik,declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9480980,JOHANN ESSBERGER,255804460,,,2026-12-18T12:30Z,2026-12-19T04:05Z,"Husum, Sweden",declared,"Sandarne, Sweden",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9327047,AGNES ESSBERGER,255806192,,,2026-12-20T09:25Z,2026-12-20T21:00Z,Skoldvik,declared,Skoldvik,declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9356622,EKFJORD,257555000,,,2026-12-29T09:50Z,2026-12-30T10:20Z,"Stockholm, Sweden",declared,"Kalmar, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Oulu,9747986,TERN OCEAN,538009247,,,2026-12-30T14:45Z,2026-12-31T08:10Z,"Lulea, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,1,"Fintraffic / digitraffic.fi, CC BY 4.0"

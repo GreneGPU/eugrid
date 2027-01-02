@@ -1,0 +1,5 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Naantali,9322712,STEN NEPTUN,,,,2026-12-04T02:55Z,2026-12-05T10:30Z,Skoldvik,declared,Skoldvik,declared,,,,unloaded and loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Naantali,9988994,TERN LAND,,,,2026-12-07T22:15Z,2026-12-08T17:00Z,Skoldvik,declared,"Sodertalje, Sweden",declared,,,,unloaded and loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Naantali,9480980,JOHANN ESSBERGER,255804460,,,2026-12-12T04:20Z,2026-12-13T08:10Z,"Rotterdam, Netherlands",declared,Pori,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Naantali,9229532,ORACLIFF,,,,2026-12-15T08:15Z,2026-12-15T21:10Z,"Zeebrugge, Belgium",declared,"Rostock, Germany",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

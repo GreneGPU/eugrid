@@ -1,0 +1,8 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Germany,Lübeck,7004342,SKORPION,276462000,86.0,11.0,2026-12-04T13:38Z,2026-12-05T02:33Z,Rostock,port,Rostock,port,TRAVEMUNDE,5.0,3.7,,probably unloaded,0,Danish Maritime Authority ship positions
+Germany,Lübeck,7004342,SKORPION,276462000,86.0,11.0,2026-12-05T17:40Z,2026-12-05T20:45Z,Rostock,port,Kiel,port,KIEL,4.5,4.1,,no change reported,1,Danish Maritime Authority ship positions
+Germany,Lübeck,9868974,AVENIR ASCENSION,215903000,116.0,19.0,2026-12-05T19:21Z,2026-12-05T23:10Z,western Baltic Sea,left_coverage,Baltic Sea,left_coverage,LTKLJ,,6.1,,unknown,0,Danish Maritime Authority ship positions
+Germany,Lübeck,9628489,ANNIKA,218779000,73.0,12.0,2026-12-05T19:40Z,2026-12-05T23:55Z,Rostock,port,Rostock,port,DERSK,3.9,3.2,,probably unloaded,0,Danish Maritime Authority ship positions
+Germany,Lübeck,9390458,FOX LUNA,265610040,80.0,14.0,2026-12-06T04:06Z,2026-12-06T07:25Z,Baltic Sea,left_coverage,Gothenburg,port,SEGOT,4.8,4.3,,probably unloaded,0,Danish Maritime Authority ship positions
+Germany,Lübeck,9628489,ANNIKA,218779000,73.0,12.0,2026-12-08T12:04Z,2026-12-08T14:50Z,Kiel,port,Rostock,port,DERSK,4.0,3.0,,probably unloaded,1,Danish Maritime Authority ship positions
+Germany,Lübeck,7004342,SKORPION,276462000,86.0,11.0,2026-12-26T07:23Z,2026-12-26T13:30Z,western Baltic Sea,left_coverage,Rostock,port,ROSTOCK,4.5,3.4,,probably unloaded,2,Danish Maritime Authority ship positions

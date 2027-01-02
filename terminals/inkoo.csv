@@ -1,0 +1,8 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Inkoo,9617698,CORAL ENERGY,246878000,,,2026-12-03T01:00Z,2026-12-03T18:36Z,Pori,declared,"Nynashamn, Sweden",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9722390,TERNSUND,219775000,,,2026-12-08T05:15Z,2026-12-09T20:00Z,"Goteborg, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9825568,RIAS BAIXAS KNUTSEN,,,,2026-12-14T10:15Z,2026-12-16T10:06Z,"Sabine, United States of America",declared,"Lake Charles, United States of America",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9617698,CORAL ENERGY,246878000,,,2026-12-22T01:00Z,2026-12-22T19:00Z,"Brofjorden, Sweden",declared,"Nynashamn, Sweden",declared,,,,loaded,,1,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9617698,CORAL ENERGY,246878000,,,2026-12-26T00:42Z,2026-12-26T13:36Z,"Nynashamn, Sweden",declared,"Fredrikstad, Norway",declared,,,,loaded,,2,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9909651,TERN FORS,219029880,,,2026-12-27T10:20Z,2026-12-29T05:50Z,"Goteborg, Sweden",declared,Inkoo,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Inkoo,9722390,TERNSUND,219775000,,,2026-12-29T08:45Z,2026-12-30T01:30Z,Hamina,declared,"Goteborg, Sweden",declared,,,,unloaded,,1,"Fintraffic / digitraffic.fi, CC BY 4.0"

@@ -1,0 +1,11 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Denmark,Stigsnæs,9410507,NIMBUS,266468000,119.0,17.0,2026-11-28T21:15Z,2026-11-29T14:55Z,Kalundborg,port,Halmstad,port,SEHAD,6.9,7.0,,no change reported,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9473092,HARBOUR FEATURE,255804280,144.0,24.0,2026-12-11T23:10Z,2026-12-13T08:06Z,Skagerrak,left_coverage,Elbe or Kiel Canal,left_coverage,DKGFH > DEHAM,6.2,9.3,,probably loaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,1055868,GOLDEN MAPLE,636024468,150.0,23.0,2026-12-15T10:55Z,2026-12-16T20:00Z,Baltic Sea,left_coverage,Elbe or Kiel Canal,last_seen,HAMBURG,6.1,9.5,,probably loaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9673850,NUNAVIK,538005278,188.0,27.0,2026-12-17T00:05Z,2026-12-18T14:25Z,Danish waters,last_seen,Danish waters,last_seen,SE GOT,8.0,8.0,,no change reported,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9849045,SEA EAGLE,538008166,183.0,32.0,2026-12-18T11:40Z,2026-12-20T15:11Z,North Sea,last_seen,North Sea,last_seen,DKSKA,10.2,8.2,,probably unloaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,1052220,ATHENIAN FIDELITY,255917279,150.0,23.0,2026-12-20T23:10Z,2026-12-23T15:15Z,Baltic Sea,left_coverage,Kalundborg,port,DK GFH>DK KAL,6.5,5.8,,probably unloaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9140815,FJELLSTRAUM,257601000,100.0,17.0,2026-12-23T04:20Z,2026-12-23T18:05Z,Skagerrak,left_coverage,Vejle,port,DKVEJ,6.0,5.0,,probably unloaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9410507,NIMBUS,266468000,119.0,17.0,2026-12-25T23:20Z,2026-12-26T18:40Z,Halmstad,port,Malmö,port,SEMMA,5.1,7.2,,probably loaded,1,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9318228,ZEA LILIAN,255917284,130.0,20.0,2026-12-26T15:45Z,2026-12-28T03:00Z,North Sea,last_seen,North Sea,last_seen,DK GFH > DK KAL,7.9,5.0,,probably unloaded,0,Danish Maritime Authority ship positions
+Denmark,Stigsnæs,9740770,CHEM COBALT,636019199,147.0,24.0,2026-12-28T23:30Z,2026-12-30T15:50Z,Baltic Sea,left_coverage,western Baltic Sea,last_seen,PL SWL,5.9,9.5,,probably loaded,0,Danish Maritime Authority ship positions

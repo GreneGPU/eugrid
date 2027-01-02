@@ -1,0 +1,2 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Pietarsaari,9888144,EVA DIAMOND,,,,2026-12-05T13:25Z,2026-12-06T13:00Z,Kotka,declared,Pori,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

@@ -1,0 +1,16 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-11-25T09:21Z,2026-11-25T12:09Z,Rostock,port,western Baltic Sea,left_coverage,TRAVEMUNDE,4.7,4.6,,no change reported,0,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-11-30T06:16Z,2026-11-30T12:35Z,western Baltic Sea,left_coverage,Kiel,port,DECKL,5.0,3.9,,probably unloaded,1,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-01T09:30Z,2026-12-01T11:55Z,Kiel,port,Kiel,port,KIEL,4.2,4.3,,no change reported,2,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-01T18:04Z,2026-12-01T19:45Z,Kiel,port,Rostock,port,ROSTOCK,4.3,3.7,,probably unloaded,3,Danish Maritime Authority ship positions
+Germany,Kiel,9769128,CORALIUS,266436000,100.0,18.0,2026-12-06T06:00Z,2026-12-06T12:25Z,Elbe or Kiel Canal,last_seen,Gothenburg,port,SEGOT,5.5,5.5,,no change reported,0,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-06T09:27Z,2026-12-06T12:00Z,Lübeck,port,Kiel,port,KIEL,3.7,3.4,,no change reported,4,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-06T19:40Z,2026-12-06T22:20Z,Kiel,port,Rostock,port,ROSTOCK,3.4,3.3,,no change reported,5,Danish Maritime Authority ship positions
+Germany,Kiel,9628489,ANNIKA,218779000,73.0,12.0,2026-12-07T12:25Z,2026-12-07T13:55Z,Rostock,port,Rostock,port,DERSK,3.2,3.2,,no change reported,0,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-08T17:24Z,2026-12-08T18:57Z,western Baltic Sea,left_coverage,Rostock,port,ROSTOCK,3.6,3.3,,no change reported,6,Danish Maritime Authority ship positions
+Germany,Kiel,9896828,FRAUA,211189800,68.0,10.0,2026-12-09T13:00Z,2026-12-09T16:15Z,Elbe or Kiel Canal,left_coverage,Elbe or Kiel Canal,left_coverage,DEHAM,,3.0,,unknown,0,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-15T09:35Z,2026-12-15T16:37Z,Rostock,port,Rostock,port,ROSTOCK,4.2,3.5,,probably unloaded,7,Danish Maritime Authority ship positions
+Germany,Kiel,9628489,ANNIKA,218779000,73.0,12.0,2026-12-17T17:45Z,2026-12-17T19:50Z,Rostock,port,Rostock,port,DEKEL,3.3,3.3,,no change reported,1,Danish Maritime Authority ship positions
+Germany,Kiel,9628489,ANNIKA,218779000,73.0,12.0,2026-12-21T09:26Z,2026-12-21T14:02Z,Rostock,port,western Baltic Sea,left_coverage,DERSK,4.0,3.0,,probably unloaded,2,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-25T07:10Z,2026-12-25T10:16Z,Rostock,port,western Baltic Sea,left_coverage,TRAVEMUNDE,4.7,4.5,,no change reported,8,Danish Maritime Authority ship positions
+Germany,Kiel,7004342,SKORPION,276462000,86.0,11.0,2026-12-28T09:15Z,2026-12-28T11:30Z,Rostock,port,Rostock,port,TRELLEBORG,4.0,3.7,,no change reported,9,Danish Maritime Authority ship positions

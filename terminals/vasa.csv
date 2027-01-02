@@ -1,0 +1,3 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Vasa,9909651,TERN FORS,219029880,,,2026-12-01T10:30Z,2026-12-02T04:15Z,"Goteborg, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Vasa,9909649,TERN ISLAND,219029722,,,2026-12-14T12:15Z,2026-12-15T02:10Z,"Goteborg, Sweden",declared,Pori,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

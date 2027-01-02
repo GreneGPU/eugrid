@@ -1,0 +1,7 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Rauma,9489584,COASTALWATER,210727000,,,2026-12-01T07:15Z,2026-12-02T00:20Z,Kemi/Tornio,declared,"Antwerpen, Belgium",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Rauma,9403827,STOC BALTIC,209610000,,,2026-12-07T15:30Z,2026-12-09T00:30Z,"Pitea, Sweden",declared,"Norrkoping, Sweden",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Rauma,9447029,BASAT,,,,2026-12-16T02:48Z,2026-12-17T15:35Z,"Mobile, United States of America",declared,"Bilbao, Spain",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Rauma,9212498,CHRISTIAN ESSBERGER,211631000,,,2026-12-28T09:20Z,2026-12-29T01:50Z,"Rotterdam, Netherlands",declared,"Skelleftehamn, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Rauma,9939802,EBERHART ESSBERGER,,,,2026-12-29T01:05Z,2026-12-29T16:00Z,"Butzfleth, Germany",declared,Rauma,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Rauma,9939785,LISELOTTE ESSBERGER,255890000,,,2026-12-29T22:30Z,2026-12-31T02:30Z,"Kalmar, Sweden",declared,Kotka,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

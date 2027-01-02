@@ -1,0 +1,4 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Tornio,9783124,CORAL ENERGICE,244090097,,,2026-11-30T10:28Z,2026-12-01T11:50Z,Inkoo,declared,Tornio,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Tornio,9783124,CORAL ENERGICE,244090097,,,2026-12-20T05:45Z,2026-12-21T09:01Z,"Klaipeda, Lithuania",declared,"Klaipeda, Lithuania",declared,,,,unloaded,,1,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Tornio,9783124,CORAL ENERGICE,244090097,,,2026-12-31T21:08Z,2027-01-02T08:05Z,"Klaipeda, Lithuania",declared,Helsinki,declared,,,,unloaded,,2,"Fintraffic / digitraffic.fi, CC BY 4.0"

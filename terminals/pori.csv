@@ -1,0 +1,12 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Pori,9617698,CORAL ENERGY,246878000,,,2026-11-30T22:30Z,2026-12-01T20:10Z,"Klaipeda, Lithuania",declared,Inkoo,declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9962495,HAVSTRAUM,,,,2026-12-01T22:10Z,2026-12-02T19:40Z,"Harnosand, Sweden",declared,"Sidlesham, United Kingdom",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9988970,TERN VIK,,,,2026-12-02T00:15Z,2026-12-02T13:48Z,"Goteborg, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9118496,CHRISTINA,259372000,,,2026-12-04T19:30Z,2026-12-05T21:45Z,"Ornskoldsvik, Sweden",declared,"Fredrikstad, Norway",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9888144,EVA DIAMOND,,,,2026-12-09T11:25Z,2026-12-09T23:36Z,Pietarsaari,declared,Skoldvik,declared,,,,no cargo handled,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9870666,NORMA,210048000,,,2026-12-13T07:45Z,2026-12-15T00:10Z,"Butzfleth, Germany",declared,"Ronnskar, Sweden",declared,,,,unloaded and loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9480980,JOHANN ESSBERGER,255804460,,,2026-12-15T02:10Z,2026-12-15T17:25Z,Naantali,declared,"Husum, Sweden",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9909649,TERN ISLAND,219029722,,,2026-12-15T14:11Z,2026-12-15T21:59Z,Vasa,declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9186352,LATANA,,,,2026-12-16T20:15Z,2026-12-17T15:35Z,"Gavle, Sweden",declared,"Fredrikstad, Norway",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9909651,TERN FORS,219029880,,,2026-12-20T07:00Z,2026-12-20T23:00Z,"Goteborg, Sweden",declared,"Goteborg, Sweden",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Pori,9958004,SCARLET ROBIN,,,,2026-12-20T21:18Z,2026-12-22T05:10Z,"Rotterdam, Netherlands",declared,"Mejillones, Chile",declared,,,,loaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"

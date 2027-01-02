@@ -1,0 +1,4 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Finland,Forby,9246152,XANTHIA,257970000,,,2026-12-11T07:40Z,2026-12-11T18:30Z,Oulu,declared,"Elnesvagen, Norway",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Forby,9172222,FINNSTRAUM,257409000,,,2026-12-19T21:59Z,2026-12-20T13:30Z,"Elnesvagen, Norway",declared,"Elnesvagen, Norway",declared,,,,unloaded,,0,"Fintraffic / digitraffic.fi, CC BY 4.0"
+Finland,Forby,9246152,XANTHIA,257970000,,,2026-12-30T16:30Z,2026-12-31T02:30Z,"Elnesvagen, Norway",declared,Oulu,declared,,,,unloaded,,1,"Fintraffic / digitraffic.fi, CC BY 4.0"

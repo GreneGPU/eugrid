@@ -1,0 +1,5 @@
+country,terminal,imo,name,mmsi,length,width,arrival,departure,came_from,came_from_kind,went_to,went_to_kind,reported_destination,draught_arrival,draught_departure,cargo_declared,cargo_guess,earlier_visits,source
+Sweden,Halmstad,9410507,NIMBUS,266468000,119.0,17.0,2026-11-30T00:55Z,2026-11-30T16:44Z,Stigsnæs,port,Fredericia,port,DKFRC,7.0,5.1,,probably unloaded,0,Danish Maritime Authority ship positions
+Sweden,Halmstad,9390305,STOC MARCIA,212123000,100.0,15.0,2026-11-30T17:50Z,2026-12-01T23:05Z,Nyborg,port,Baltic Sea,left_coverage,SE SUS,5.2,5.2,,no change reported,0,Danish Maritime Authority ship positions
+Sweden,Halmstad,9390862,ATLANTIS AUGUSTA,248167000,105.0,17.0,2026-12-04T07:20Z,2026-12-04T20:35Z,North Sea,left_coverage,Malmö,port,SEMMA,6.6,5.4,,probably unloaded,0,Danish Maritime Authority ship positions
+Sweden,Halmstad,9410507,NIMBUS,266468000,119.0,17.0,2026-12-22T02:17Z,2026-12-22T21:10Z,Kalundborg,port,Stigsnæs,port,DKSIT,7.4,5.1,,probably unloaded,1,Danish Maritime Authority ship positions
